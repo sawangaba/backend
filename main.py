@@ -9,15 +9,20 @@ import re
 
 app = FastAPI()
 
-
+# 2️⃣ Add CORS middleware BEFORE defining routes
+origins = [
+    "https://frontend-umber-nu-83.vercel.app/",  # Vercel frontend
+    "http://localhost:3000",             # local dev
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=origins,      # allowed origins
+    allow_credentials=True,     
+    allow_methods=["*"],        # allow all HTTP methods: GET, POST, etc.
+    allow_headers=["*"],        # allow all headers
 )
+
 
 ai_service = AIService()
 resource_manager = ResourceManager()
